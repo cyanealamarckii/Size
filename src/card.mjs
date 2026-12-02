@@ -23,10 +23,13 @@ export async function makeCard({ pointCm, unit, portrait }) {
     ctx.fillText(copy, center, y, width - 148);
   }
 
-  text("THE SIZE MATTER", portrait ? 132 : 250, "800 52px Archivo, sans-serif");
+  const brandBaseline = portrait ? 132 : 250;
+  const portraitCenter = 354;
+  const portraitRadius = 149;
+  text("THE SIZE MATTER", brandBaseline, "800 52px Archivo, sans-serif");
   if (portrait) {
-    const y = 354;
-    const radius = 149;
+    const y = portraitCenter;
+    const radius = portraitRadius;
     ctx.save();
     ctx.beginPath();
     ctx.arc(center, y, radius, 0, Math.PI * 2);
@@ -49,6 +52,11 @@ export async function makeCard({ pointCm, unit, portrait }) {
   ctx.stroke();
   text(t("Estimated bone-pressed erect length"), top + (portrait ? 76 : 128), "700 38px Archivo, sans-serif");
   text(formatEstimate(pointCm, unit), top + (portrait ? 208 : 315), portrait ? "800 126px Archivo, sans-serif" : "800 186px Archivo, sans-serif");
+
+  // The portrait sits directly above the panel on the face card.
+  const gap = top - (portrait ? portraitCenter + portraitRadius : brandBaseline);
+  ctx.textBaseline = "top";
+  text("thesizeimage.com", top + panelHeight + gap, "800 42px Archivo, sans-serif");
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => {
