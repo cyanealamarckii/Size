@@ -45,13 +45,22 @@ test("hairline follows a coherent skin-to-hair boundary above the forehead guide
   assert.equal(findHairline(geometry, () => [184, 125, 99]), null);
 });
 
-test("the corrected scanner model reproduces workbook Object 58 and is invariant to photo scale", () => {
+test("the capped-country scanner reproduces the Object 58 refit and is invariant to photo scale", () => {
   const inputs = { browToNoseBasePx: 81.74, faceLengthPx: 219.5, noseWidthPx: 38.35, faceWidthPx: 177.14 };
   const estimate = estimateLength(inputs, 174, 11.19);
-  assert.ok(Math.abs(estimate.pointCm - 12.324040702528649) < 1e-10);
+  assert.ok(Math.abs(estimate.pointCm - 14.257471000500775) < 1e-10);
   const scaled = Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, 4 * v]));
   assert.deepEqual(estimateLength(scaled, 174, 11.19), estimate);
   assert.equal(estimateLength(inputs, 0, 11.19), null);
   assert.equal(estimateLength({ ...inputs, noseWidthPx: 0 }, 174, 11.19), null);
-  assert.ok(Math.abs(estimateLength(inputs, 174, worldwideReference.lengthCm).pointCm - 16.30403220043102) < 1e-10);
+  assert.ok(Math.abs(estimateLength(inputs, 174, worldwideReference.lengthCm).pointCm - 16.417471000500775) < 1e-10);
+});
+
+test("country can adjust an otherwise identical estimate by at most 2 cm either way", () => {
+  const inputs = { browToNoseBasePx: 70, faceLengthPx: 200, noseWidthPx: 40, faceWidthPx: 160 };
+  const estimate = reference => estimateLength(inputs, 175, reference).pointCm;
+  assert.equal(estimate(9.43), estimate(12.5));
+  assert.equal(estimate(17.95), estimate(14.5));
+  assert.equal(estimate(12.5), estimate(13.5) - 2);
+  assert.equal(estimate(14.5), estimate(13.5) + 2);
 });
