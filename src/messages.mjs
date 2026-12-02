@@ -1,5 +1,6 @@
 export const messages = {
   "zh-Hant": {
+    "Enable JavaScript in your browser to use the scanner.": "請在瀏覽器中啟用 JavaScript 以使用掃描器。",
     "Use your own face or a consenting adult's face.": "請使用自己的照片，或已同意讓你使用其照片的成年人的照片。",
     "inch": "英吋",
     "Language": "語言",
@@ -59,10 +60,6 @@ export const messages = {
     "Front-facing photo for landmark editing": "用於調整標記點的正面照",
     "Movable facial landmarks": "可移動的臉部標記點",
     "Facial measurements in original image pixels": "臉部尺寸，以原圖像素為單位",
-    "Open the local scanner": "開啟本機掃描器",
-    "Open local scanner": "開啟本機掃描器",
-    "The scanner runs at the local preview address. If the preview is stopped, run": "掃描器在本機預覽網址執行。如果預覽已停止，請執行",
-    "in the project folder.": "（在專案資料夾內）。",
     "Back to The Size Matter": "返回 The Size Matter",
     "How to measure erect length": "如何量度勃起長度",
     "Center between the eyebrows": "眉心",
@@ -116,6 +113,7 @@ export const messages = {
     "Off by more than 3 cm": "相差超過 3 cm"
   },
   "zh-Hans": {
+    "Enable JavaScript in your browser to use the scanner.": "请在浏览器中启用 JavaScript 以使用扫描器。",
     "Use your own face or a consenting adult's face.": "请使用自己的照片，或已同意让你使用其照片的成年人的照片。",
     "inch": "英寸",
     "Language": "语言",
@@ -175,10 +173,6 @@ export const messages = {
     "Front-facing photo for landmark editing": "用于调整标记点的正面照",
     "Movable facial landmarks": "可移动的面部标记点",
     "Facial measurements in original image pixels": "面部尺寸，以原图像素为单位",
-    "Open the local scanner": "打开本机扫描器",
-    "Open local scanner": "打开本机扫描器",
-    "The scanner runs at the local preview address. If the preview is stopped, run": "扫描器在本机预览地址运行。如果预览已停止，请运行",
-    "in the project folder.": "（在项目文件夹内）。",
     "Back to The Size Matter": "返回 The Size Matter",
     "How to measure erect length": "如何测量勃起长度",
     "Center between the eyebrows": "眉心",
@@ -232,6 +226,7 @@ export const messages = {
     "Off by more than 3 cm": "相差超过 3 cm"
   },
   "ja": {
+    "Enable JavaScript in your browser to use the scanner.": "スキャナーを使うには、ブラウザーで JavaScript を有効にしてください。",
     "Use your own face or a consenting adult's face.": "ご自身の顔写真か、本人の同意を得た成人の顔写真を使ってください。",
     "inch": "インチ",
     "Language": "言語",
@@ -291,10 +286,6 @@ export const messages = {
     "Front-facing photo for landmark editing": "目印を調整するための正面写真",
     "Movable facial landmarks": "移動できる顔の目印",
     "Facial measurements in original image pixels": "元画像のピクセル数で示した顔の寸法",
-    "Open the local scanner": "ローカルのスキャナーを開く",
-    "Open local scanner": "ローカルのスキャナーを開く",
-    "The scanner runs at the local preview address. If the preview is stopped, run": "スキャナーはローカルのプレビュー画面で動作します。停止中の場合は次のコマンドを",
-    "in the project folder.": "プロジェクトフォルダーで実行してください。",
     "Back to The Size Matter": "The Size Matter に戻る",
     "How to measure erect length": "勃起時の長さの測り方",
     "Center between the eyebrows": "眉間の中央",
@@ -348,6 +339,7 @@ export const messages = {
     "Off by more than 3 cm": "3 cm を超える差"
   },
   "ko": {
+    "Enable JavaScript in your browser to use the scanner.": "스캐너를 사용하려면 브라우저에서 JavaScript를 켜세요.",
     "Use your own face or a consenting adult's face.": "본인 또는 사용에 동의한 성인의 얼굴 사진을 사용하세요.",
     "inch": "인치",
     "Language": "언어",
@@ -407,10 +399,6 @@ export const messages = {
     "Front-facing photo for landmark editing": "기준점을 조정할 정면 사진",
     "Movable facial landmarks": "이동할 수 있는 얼굴 기준점",
     "Facial measurements in original image pixels": "원본 이미지의 픽셀 단위 얼굴 치수",
-    "Open the local scanner": "로컬 스캐너 열기",
-    "Open local scanner": "로컬 스캐너 열기",
-    "The scanner runs at the local preview address. If the preview is stopped, run": "스캐너는 로컬 미리보기 주소에서 실행돼요. 미리보기가 중지되면 다음 명령을",
-    "in the project folder.": "프로젝트 폴더에서 실행하세요.",
     "Back to The Size Matter": "The Size Matter로 돌아가기",
     "How to measure erect length": "발기 시 길이 재는 법",
     "Center between the eyebrows": "미간 중앙",
@@ -464,6 +452,7 @@ export const messages = {
     "Off by more than 3 cm": "3 cm 초과 차이"
   },
   "es": {
+    "Enable JavaScript in your browser to use the scanner.": "Activa JavaScript en el navegador para usar el escáner.",
     "Use your own face or a consenting adult's face.": "Usa una foto de tu cara o de la de una persona adulta que haya dado su consentimiento.",
     "inch": "pulg.",
     "Language": "Idioma",
@@ -523,10 +512,6 @@ export const messages = {
     "Front-facing photo for landmark editing": "Foto de frente para ajustar los puntos",
     "Movable facial landmarks": "Puntos faciales ajustables",
     "Facial measurements in original image pixels": "Medidas faciales en píxeles de la imagen original",
-    "Open the local scanner": "Abre el escáner local",
-    "Open local scanner": "Abrir el escáner local",
-    "The scanner runs at the local preview address. If the preview is stopped, run": "El escáner se ejecuta en la vista previa local. Si está detenida, ejecuta",
-    "in the project folder.": "en la carpeta del proyecto.",
     "Back to The Size Matter": "Volver a The Size Matter",
     "How to measure erect length": "Cómo medir la longitud en erección",
     "Center between the eyebrows": "Centro del entrecejo",
@@ -580,6 +565,7 @@ export const messages = {
     "Off by more than 3 cm": "Diferencia de más de 3 cm"
   },
   "fr": {
+    "Enable JavaScript in your browser to use the scanner.": "Active JavaScript dans ton navigateur pour utiliser le scanner.",
     "Use your own face or a consenting adult's face.": "Utilise une photo de ton visage ou de celui d’une personne majeure qui a donné son accord.",
     "inch": "po",
     "Language": "Langue",
@@ -639,10 +625,6 @@ export const messages = {
     "Front-facing photo for landmark editing": "Photo de face pour ajuster les repères",
     "Movable facial landmarks": "Repères du visage à déplacer",
     "Facial measurements in original image pixels": "Mesures du visage en pixels de l’image d’origine",
-    "Open the local scanner": "Ouvre le scanner local",
-    "Open local scanner": "Ouvrir le scanner local",
-    "The scanner runs at the local preview address. If the preview is stopped, run": "Le scanner fonctionne dans l’aperçu local. Si celui-ci est arrêté, lance",
-    "in the project folder.": "dans le dossier du projet.",
     "Back to The Size Matter": "Retour à The Size Matter",
     "How to measure erect length": "Comment mesurer la longueur en érection",
     "Center between the eyebrows": "Milieu de l’espace entre les sourcils",
