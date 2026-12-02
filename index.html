@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Size Matter</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <style>
+      @font-face { font-family: "Bricolage Grotesque"; src: url("./assets/bricolage.woff2") format("woff2"); font-style: normal; font-weight: 200 800; font-display: swap; }
+      @font-face { font-family: "Archivo"; src: url("./assets/archivo.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+      :root {
+        --bg: #fafaf5;
+        --surface: #ffffff;
+        --ink: #16130c;
+        --ink-soft: #55503f;
+        --line: #16130c;
+        --yellow: #ffd02e;
+        --yellow-ink: #16130c;
+        --pink: #ff5c8a;
+        --lime: #b8e62e;
+        --cyan: #39c2d7;
+        --card-shadow: 6px 6px 0 var(--line);
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131210;
+          --surface: #1e1c17;
+          --ink: #f5f1e3;
+          --ink-soft: #b8b2a0;
+          --line: #f5f1e3;
+          --card-shadow: 6px 6px 0 rgba(0,0,0,.65);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 18px 0 8px; }
+      .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+      .language-row select {
+        min-height: 44px; padding: 4px 8px; border: 2px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); font: inherit;
+      }
+      .estimate-unit { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+      .estimate-unit button { min-width: 68px; background: var(--surface); color: var(--ink); }
+      .estimate-unit button[aria-pressed="true"] { background: var(--line); color: var(--bg); }
+      .hero-heading { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) clamp(72px, 23%, 164px); gap: clamp(10px, 3vw, 24px); }
+      .hero-art { position: relative; align-self: stretch; min-height: 90px; }
+      .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right center; }
+      .hero-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0;
+        padding-right: 10px;
+        overflow: hidden;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        font-family: "Bricolage Grotesque", "Archivo", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .hero-brand::before {
+        content: "";
+        width: 34px;
+        height: 30px;
+        flex: none;
+        border-right: 2px solid var(--line);
+        background:
+          linear-gradient(var(--yellow-ink), var(--yellow-ink)) 6px 21px / 22px 2px no-repeat,
+          repeating-linear-gradient(90deg, var(--yellow-ink) 0 2px, transparent 2px 10px) 6px 11px / 22px 10px no-repeat,
+          repeating-linear-gradient(90deg, var(--yellow-ink) 0 2px, transparent 2px 10px) 11px 16px / 12px 5px no-repeat,
+          var(--lime);
+      }
+      h1 {
+        font-family: "Bricolage Grotesque", "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: clamp(34px, 9vw, 68px);
+        line-height: .98;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+      h1 .hl { background: var(--yellow); color: var(--yellow-ink); padding: 0 10px; border: 3px solid var(--line); border-radius: 10px; display: inline-block; transform: rotate(-1deg); }
+      .lede { font-size: 18px; color: var(--ink-soft); max-width: 34em; margin: 0 0 6px; }
+      .hero .lede { margin-top: 11px; }
+      .lede strong { color: var(--ink); }
+      .fineprint { font-size: 13px; color: var(--ink-soft); margin: 4px 0 0; }
+
+      /* ---------- Cards & buttons ---------- */
+      .card {
+        background: var(--surface);
+        border: 3px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--card-shadow);
+        padding: 22px;
+        margin-top: 26px;
+      }
+      .card h2 {
+        font-family: "Bricolage Grotesque", "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        line-height: 1.1;
+        margin: 0 0 8px;
+      }
+      .card p { margin: 0 0 12px; color: var(--ink-soft); }
+      .card p strong { color: var(--ink); }
+      button, .btn {
+        min-height: 48px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        border: 3px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 20px;
+        cursor: pointer;
+        background: var(--surface);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      button:active, .btn:active { transform: translate(2px, 2px); }
+      .btn-primary { background: var(--yellow); color: var(--yellow-ink); box-shadow: 4px 4px 0 var(--line); width: 100%; font-size: 18px; }
+      .btn-primary:active { box-shadow: 2px 2px 0 var(--line); }
+      .btn-pink { background: var(--pink); color: #16130c; box-shadow: 4px 4px 0 var(--line); }
+      .btn-ghost { box-shadow: none; }
+      button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .btn-row button { flex: 1 1 160px; }
+
+      /* ---------- Age gate ---------- */
+      .gate { border-color: var(--line); }
+      .gate .age-badge {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 52px; height: 52px; border-radius: 50%;
+        border: 3px solid var(--line); background: var(--pink); color: #16130c;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 18px;
+        flex: none;
+      }
+      .gate-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+      .gate-head h2 { margin: 0; }
+      .gate.unlocked { opacity: .75; box-shadow: none; }
+      .gate.unlocked .gate-body { display: none; }
+      .gate .unlocked-note { display: none; font-weight: 600; color: var(--ink); margin: 0; }
+      .gate.unlocked .unlocked-note { display: block; }
+
+      /* ---------- Upload ---------- */
+      .dropzone {
+        border: 3px dashed var(--ink-soft);
+        border-radius: 14px;
+        padding: 28px 16px;
+        text-align: center;
+        transition: border-color .15s, background .15s;
+      }
+      .dropzone:hover, .dropzone.dragover { border-color: var(--line); background: color-mix(in srgb, var(--yellow) 18%, transparent); }
+      .dropzone svg { display: block; margin: 0 auto 10px; }
+      .dropzone .dz-title { font-weight: 700; font-size: 17px; }
+      .dropzone .dz-sub { color: var(--ink-soft); font-size: 14px; margin-top: 2px; }
+      .dropzone input[type="file"] {
+        display: block; width: 100%; max-width: 340px; margin: 16px auto 0;
+        min-height: 48px; font-family: inherit; font-size: 15px; color: var(--ink);
+        cursor: pointer;
+      }
+      .dropzone input[type="file"]::file-selector-button {
+        min-height: 44px; font-family: inherit; font-size: 15px; font-weight: 700;
+        border: 3px solid var(--line); border-radius: 10px; padding: 8px 16px;
+        background: var(--yellow); color: var(--yellow-ink); cursor: pointer; margin-right: 10px;
+      }
+      .privacy-note { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--ink-soft); margin-top: 12px; }
+      .privacy-note svg { flex: none; margin-top: 2px; }
+      .privacy-note strong { color: var(--ink); }
+      .preview-row { display: none; align-items: center; gap: 16px; margin-bottom: 16px; }
+      .preview-row.show { display: flex; }
+      .preview-row img {
+        width: 84px; height: 84px; object-fit: cover; border-radius: 50%;
+        border: 3px solid var(--line);
+      }
+      .preview-row .p-name { font-weight: 700; word-break: break-all; }
+      .preview-row .p-sub { color: var(--ink-soft); font-size: 14px; }
+      .upload-status { margin-top: 10px; font-weight: 600; }
+
+      /* ---------- Scanning ---------- */
+      .result { display: none; margin-top: 26px; padding: 0; overflow: hidden; }
+      .result.show { display: block; }
+      .result-top { background: var(--yellow); color: var(--yellow-ink); padding: 22px; text-align: center; border-bottom: 3px solid var(--line); }
+      .result-top .r-brand { font-weight: 800; letter-spacing: .14em; font-size: 13px; }
+      .result-photo {
+        position: relative; width: min(100%, 480px, calc(520px * var(--photo-ratio, 1)));
+        margin: 14px auto; background: var(--ink); border: 3px solid var(--line);
+        border-radius: 12px; overflow: hidden;
+      }
+      .result-photo img {
+        display: block; width: 100%; height: auto;
+      }
+      .result-photo img { user-select: none; }
+      .landmark-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .lm-w { --lm-color: #ffe36e; }
+      .lm-f { --lm-color: #fff; }
+      .lm-eye { --lm-color: #8ee9f8; }
+      .lm-line { stroke: var(--lm-color); stroke-width: 1; fill: none; }
+      .hairline-review .lm-line[data-measurement="faceLengthPx"] { stroke-dasharray: 5 5; }
+      .lm-dot { fill: var(--lm-color); stroke: #16130c; stroke-width: .5; pointer-events: none; }
+      .lm-hit { fill: transparent; pointer-events: all; }
+      .lm-handle { cursor: grab; pointer-events: all; touch-action: none; }
+      .lm-handle:active { cursor: grabbing; }
+      .lm-handle:focus-visible .lm-hit { stroke: var(--lm-color); stroke-width: 1.5; stroke-dasharray: 3 2; }
+      .landmark-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+      .landmark-toolbar button { min-height: 44px; font-size: 14px; padding: 6px 12px; }
+      .landmark-toolbar .model-context { flex: 1 1 175px; margin: 0; }
+      .result-top .big-title {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800; font-size: clamp(24px, 6vw, 36px); line-height: 1.1; margin: 12px 0 0;
+      }
+      .result-top .measurement-source { color: inherit; max-width: 40ch; margin: 14px auto 0; }
+      .result-body { padding: 20px 22px 22px; }
+      .result-section { margin: 0 0 24px; }
+      .measure-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+      .measure-table th, .measure-table td {
+        padding: 7px 5px; border-bottom: 1px solid color-mix(in srgb, var(--line) 25%, var(--surface));
+        text-align: left; overflow-wrap: anywhere;
+      }
+      .measure-table th:first-child { width: 72%; }
+      .measure-table td, .measure-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+      .optional-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .optional-field { display: grid; align-content: start; gap: 4px; min-width: 0; font-size: 14px; font-weight: 600; }
+      .optional-field input, .optional-field select {
+        width: 100%; min-width: 0; min-height: 44px; border: 2px solid var(--line); border-radius: 8px;
+        padding: 6px 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+      }
+      #landmarkStatus:empty { display: none; }
+      .card .model-context { margin: 6px 0 0; font-size: 14px; }
+      @media (max-width: 400px) {
+        .result-body { padding-inline: 14px; }
+        .optional-grid { grid-template-columns: 1fr; }
+      }
+      .verdict { font-size: 17px; color: var(--ink); background: color-mix(in srgb, var(--lime) 18%, transparent); border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 4px 0 0; }
+      .status-line { font-size: 14px; font-weight: 600; min-height: 21px; margin-top: 8px; }
+      .status-line:empty { display: none; }
+      .card .source-text { font-size: 14px; margin: 8px 0 0; }
+      .card .country-comparison { margin: 10px 0 0; color: var(--ink); }
+      .download-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .download-row button { padding-inline: 10px; line-height: 1.25; }
+      .estimate-details { border: 2px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 18px; }
+      .estimate-details h3 { margin: 0 0 10px; }
+      .comparison-form { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+      .comparison-form label { flex: 1 1 190px; }
+      .comparison-form button { min-height: 44px; padding-block: 6px; }
+      .comparison-feedback { margin-top: 12px; }
+      .comparison-feedback p:last-child { margin-bottom: 0; }
+      .research-feedback { margin-top: 12px; }
+      .card .result-disclaimer { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+      .optional-field select {
+        appearance: none; padding-right: 32px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16'%3E%3Cpath d='m3 5 5 5 5-5' fill='none' stroke='%236b6159' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 9px center;
+      }
+      .card a:not(.btn) { color: var(--ink); text-underline-offset: 2px; }
+      .site-footer { padding-top: 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+      .site-footer p { margin: 12px 0 0; }
+      footer strong { color: var(--ink); }
+      [hidden], .hidden { display: none !important; }
+      .guide-layout { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+      .guide-layout > div { flex: 1 1 200px; }
+      .guide-diagram { display: flex; gap: 8px; margin: 8px 0; align-items: stretch; }
+      .guide-diagram img { height: 110px; width: auto; }
+      .guide-diagram figcaption { display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0; font-size: 14px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-top">
+          <p class="hero-brand">The Size Matter</p>
+          <div class="language-row" id="languageRow" hidden>
+            <select id="languageSelect" aria-label="Language">
+              <option value="">Language</option>
+              <option value="en">English</option>
+              <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+              <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+              <option value="ja" lang="ja">日本語</option>
+              <option value="ko" lang="ko">한국어</option>
+              <option value="es" lang="es">Español</option>
+              <option value="fr" lang="fr">Français</option>
+            </select>
+          </div>
+        </div>
+        <div class="hero-heading">
+          <h1>I know your <span class="hl">🍆 size</span></h1>
+          <div class="hero-art"><img src="./assets/mushroom-ruler.webp" alt="" /></div>
+        </div>
+        <p class="lede">Give me a clear front-facing photo and I’ll estimate your length.</p>
+      </section>
+
+      <section class="card" id="startupHelp">
+        <h2>Open the local scanner</h2>
+        <p>The scanner runs at the local preview address. If the preview is stopped, run <code>npm run dev</code> in the project folder.</p>
+        <a class="btn btn-pink" href="http://127.0.0.1:4174/">Open local scanner</a>
+      </section>
+
+      <!-- AGE GATE -->
+      <section class="card gate" id="gateCard" hidden>
+        <div class="gate-head">
+          <span class="age-badge">18+</span>
+          <h2>Adults only past this point</h2>
+        </div>
+        <div class="gate-body">
+          <p>Confirm you're an adult to unlock the scanner. Use your own face or a consenting adult's face.</p>
+          <button class="btn-pink" id="ageBtn" type="button" disabled>I'm 18 or older — unlock the scanner</button>
+        </div>
+        <p class="unlocked-note">✓ 18+ confirmed. Scanner unlocked below.</p>
+      </section>
+
+      <section class="card measure-guide" id="measureGuide" hidden aria-labelledby="measureTitle">
+        <h2 id="measureTitle" tabindex="-1">How to measure</h2>
+        <div class="guide-layout">
+          <figure class="guide-diagram" aria-labelledby="guideCaption">
+            <img src="./assets/mushroom-ruler.webp" alt="" />
+            <figcaption id="guideCaption"><span>Tip</span><span>Pubic bone</span></figcaption>
+          </figure>
+          <div><strong>Measure from pubic bone to tip.</strong>
+            <p>When fully erect, place a centimeter ruler along the top. Gently press the zero end to the pubic bone and read the length at the tip.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- UPLOAD -->
+      <section class="card" id="uploadCard" hidden>
+        <h2>Choose a photo</h2>
+        <div class="preview-row" id="previewRow">
+          <img id="previewImg" alt="Your uploaded selfie, shown as a round preview" />
+          <div>
+            <div class="p-name" id="previewName">selfie.jpg</div>
+            <div class="p-sub">Ready to measure.</div>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.6-4.6a2 2 0 0 0-2.8 0L6 18"/></svg>
+          <div class="dz-title">Upload a selfie</div>
+          <div class="dz-sub">JPG, PNG or WebP · choose a file or drop it here</div>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" aria-label="Choose a selfie photo to scan" disabled />
+        </div>
+
+        <p class="fineprint">Use a straight-on photo with an unobstructed hairline and both cheeks visible. Keep the camera at eye level.<br />Use your own face or a consenting adult's face.</p>
+        <div id="uploadStatus" class="upload-status" role="status"></div>
+
+        <div class="privacy-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span><strong>Your photo stays on this device.</strong> The app processes it in your browser.</span>
+        </div>
+
+        <div id="scanSetup" hidden>
+          <section class="result-section" aria-labelledby="landmarkHeading">
+            <h3 id="landmarkHeading">Review landmarks</h3>
+            <p class="model-context" id="landmarkInstructions">Choose a measurement, then drag the points or click a point and use the arrow keys for finer adjustments.</p>
+            <label class="optional-field" for="landmarkGroup">Landmark group
+              <select id="landmarkGroup">
+                <option value="brow-to-nose">Brow to base of nose</option>
+                <option value="face">Face length</option>
+                <option value="nose-width">Nose width</option>
+                <option value="face-width">Face width</option>
+              </select>
+            </label>
+            <p class="model-context" id="landmarkDescription"></p>
+            <div class="result-photo" id="resultPhotoStage">
+              <img id="resultImg" alt="Front-facing photo for landmark editing" draggable="false" />
+              <svg id="landmarkOverlay" class="landmark-overlay" role="group" aria-label="Movable facial landmarks" aria-describedby="landmarkInstructions"></svg>
+            </div>
+            <div class="landmark-toolbar">
+              <button id="resetLandmarks" type="button">Reset landmarks</button>
+              <button id="applyLandmarks" type="button">Confirm landmarks</button>
+              <p class="model-context" id="landmarkStatus" role="status"></p>
+            </div>
+            <table class="measure-table" aria-label="Facial measurements in original image pixels">
+              <tbody id="measurementRows"></tbody>
+            </table>
+          </section>
+
+          <section id="predictionSetup" class="estimate-details" aria-labelledby="predictionHeading" hidden>
+            <h3 id="predictionHeading">Country and height</h3>
+            <div class="optional-grid">
+              <label class="optional-field" for="countryInput">Country or region
+                <select id="countryInput" required>
+                  <option value="">Choose a country or region</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+              </label>
+              <label class="optional-field" for="heightInput">Height in cm
+                <input id="heightInput" type="number" inputmode="decimal" min="0.01" step="any" required />
+              </label>
+            </div>
+            <div class="btn-row"><button class="btn-primary" id="scanBtn" type="button" disabled>Estimate length</button></div>
+            <p class="model-context" id="predictionStatus" role="status"></p>
+          </section>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="card result" id="resultCard" aria-labelledby="predictionResultHeading">
+        <div class="result-top">
+          <div class="r-brand">THE SIZE MATTER</div>
+          <h2 class="big-title" id="predictionResultHeading" tabindex="-1">Estimated bone-pressed erect length <span id="estimatedLength" aria-live="polite"></span></h2>
+          <div class="estimate-unit" id="estimateUnits" role="group" aria-label="Estimate unit">
+            <button type="button" value="in" aria-pressed="false">inch</button>
+            <button type="button" value="cm" aria-pressed="true">cm</button>
+          </div>
+        </div>
+        <div class="result-body">
+          <p class="model-context">This model uses facial proportions, height, and a country or region reference. It was tested on a small sample using self-reported measurements, which limits its accuracy. Weight, medical conditions, medication or drug use, genetics, age, hormones, and plastic surgery may also affect the estimate.</p>
+          <div id="countryComparison" hidden>
+            <p class="source-text"><span id="countryReferenceNote"></span> · <a id="countryReferenceLink"></a></p>
+          </div>
+          <section class="estimate-details" aria-labelledby="comparisonHeading">
+            <h3 id="comparisonHeading">Did I get it right?</h3>
+            <form class="comparison-form" id="comparisonForm">
+              <label class="optional-field" for="actualLength">Measured erect length (cm)
+                <input id="actualLength" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Enter your length" aria-describedby="actualLengthHelp" autocomplete="off" required />
+              </label>
+              <button type="submit">Compare</button>
+            </form>
+            <p class="source-text" id="actualLengthHelp">Measure from pubic bone to tip.</p>
+            <div class="comparison-feedback" role="status" aria-atomic="true">
+              <div id="comparisonFeedback" hidden>
+                <p class="verdict"><strong id="comparisonVerdict"></strong> <span id="comparisonDifference"></span></p>
+              </div>
+            </div>
+            <div class="research-feedback" id="researchFeedback" hidden>
+              <a class="btn" id="researchEmail" aria-describedby="researchHelp">Share results for research</a>
+              <p class="source-text" id="researchHelp">Opens an email draft with your facial measurements, height, estimate, and measured length. Only numerical values are included. I won’t receive your uploaded photo. Review the draft before sending.</p>
+            </div>
+          </section>
+
+          <div class="btn-row download-row">
+            <button id="downloadWithFace" type="button">Download card with face</button>
+            <button id="downloadWithoutFace" type="button">Download card without face</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn-pink" id="shareCard" type="button" disabled>Share with your friends</button>
+          </div>
+          <div class="status-line" id="statusLine" aria-live="polite"></div>
+          <div class="btn-row">
+            <button id="againBtn" type="button">Scan another face</button>
+          </div>
+          <p class="result-disclaimer"><strong>For adults and entertainment only.</strong> This estimate cannot replace a clinical measurement or consultation with a healthcare professional. Your photo and entered measurement are processed in this browser only.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap site-footer">
+      <p><strong>The Size Matter</strong> · Made by CY</p>
+      <p>The Size Matter is in beta. Spot something off or have an idea? Tell us what could work better so we can keep improving it.</p>
+    </footer>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>
