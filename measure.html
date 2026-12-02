@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'" />
+    <title>How to measure | The Size Matter</title>
+    <style>
+      @font-face { font-family: Archivo; src: url("./assets/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+      @font-face { font-family: "Bricolage Grotesque"; src: url("./assets/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+      :root { color-scheme: light dark; --bg: #fafaf5; --surface: #fff; --ink: #16130c; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #131210; --surface: #1e1c17; --ink: #f5f1e3; } }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Archivo, system-ui, sans-serif; }
+      main { max-width: 42rem; margin: auto; padding: 28px 20px 48px; }
+      a { color: inherit; text-underline-offset: 3px; }
+      article { margin-top: 18px; background: var(--surface); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
+      header { padding: 22px; background: #ffd02e; color: #16130c; border-bottom: 3px solid var(--ink); }
+      header p { margin: 0 0 6px; font-size: 14px; font-weight: 800; }
+      h1 { margin: 0; font: 800 clamp(32px, 7vw, 52px)/1.05 "Bricolage Grotesque", system-ui, sans-serif; }
+      .content { padding: 22px; }
+      .guide-layout { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+      .guide-layout > div { flex: 1 1 200px; }
+      .guide-diagram { display: flex; gap: 8px; margin: 8px 0; align-items: stretch; }
+      .guide-diagram img { height: 110px; width: auto; }
+      .guide-diagram figcaption { display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0; font-size: 14px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="./"><span aria-hidden="true">&lt;</span> Back to The Size Matter</a>
+      <article>
+        <header>
+          <p>THE SIZE MATTER</p>
+          <h1>How to measure erect length</h1>
+        </header>
+        <div class="content">
+          <div class="guide-layout">
+            <figure class="guide-diagram" aria-labelledby="guideCaption">
+              <img src="./assets/mushroom-ruler.webp" alt="" />
+              <figcaption id="guideCaption"><span>Tip</span><span>Pubic bone</span></figcaption>
+            </figure>
+            <div>
+              <strong>Measure from pubic bone to tip.</strong>
+              <p>When fully erect, place a centimeter ruler along the top. Gently press the zero end to the pubic bone and read the length at the tip.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <script type="module" src="./src/measure-page.mjs"></script>
+  </body>
+</html>
